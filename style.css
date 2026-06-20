@@ -1,0 +1,176 @@
+:root {
+    --bg-main: #f8fafc;
+    --bg-panel: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-light: #eeebff;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 1600px; /* 전체 너비를 1600px까지 대폭 확장 */
+    width: 100%;
+    height: 90vh; /* 화면 높이의 90%를 사용하도록 고정 */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.app-header {
+    padding-left: 4px;
+}
+.app-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+.app-header .subtitle { font-size: 0.9rem; color: var(--text-muted); }
+
+/* 대시보드 레이아웃: 높이를 부모에 맞춤 */
+.app-main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    flex: 1;
+    min-height: 0; /* 자식 요소의 넘침 방지 */
+}
+
+.panel {
+    background: var(--bg-panel);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.control-panel {
+    gap: 24px;
+    height: 100%;
+}
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* 업로드 영역 */
+.file-upload-zone {
+    position: relative;
+    border: 2px dashed #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 25px 15px;
+    text-align: center;
+    cursor: pointer;
+    background: #fbfcfe;
+}
+.file-upload-zone:hover { border-color: var(--primary); background: var(--primary-light); }
+.file-upload-zone input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.upload-icon { font-size: 1.5rem; }
+.upload-text { font-size: 0.85rem; font-weight: 600; color: #475569; }
+.upload-hint { font-size: 0.75rem; color: var(--text-muted); }
+
+.custom-select {
+    width: 100%; padding: 12px; border-radius: var(--radius-md);
+    border: 1px solid var(--border-color); font-size: 0.95rem; outline: none;
+}
+
+.btn {
+    width: 100%; padding: 14px; border-radius: var(--radius-md); border: none;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center;
+}
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
+.btn-primary:disabled { background-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+
+/* 핵심: 우측 프리뷰 패널을 화면에 꽉 차게 설정 */
+.preview-panel {
+    background: #f1f5f9;
+    padding: 0; /* 여백 제거하여 캔버스 공간 극대화 */
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.workspace-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* 내부 최소 여백만 인정 */
+}
+
+.workspace {
+    position: relative;
+    overflow: hidden;
+    background: #0f172a;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: none; /* 이미지 로드 전에는 숨김 */
+}
+
+/* 캔버스가 지닌 본연의 크기대로 띄우되 화면 밖으로 안 나가게 차단 */
+#sourceCanvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.empty-state {
+    position: absolute;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* 크롭 박스 */
+.crop-box {
+    position: absolute;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.65);
+    cursor: move;
+    display: none;
+}
+
+.grid-line { position: absolute; background: rgba(255, 255, 255, 0.35); }
+.grid-v1 { left: 33.33%; top: 0; width: 1px; height: 100%; }
+.grid-v2 { left: 66.66%; top: 0; width: 1px; height: 100%; }
+.grid-h1 { left: 0; top: 33.33%; width: 100%; height: 1px; }
+.grid-h2 { left: 0; top: 66.66%; width: 100%; height: 1px; }
+
+.handle {
+    position: absolute; width: 14px; height: 14px; background-color: #ffffff;
+    border: 2px solid var(--primary); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.br { right: -7px; bottom: -7px; cursor: se-resize; }
